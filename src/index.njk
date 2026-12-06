@@ -20,7 +20,7 @@
       <a class="wordmark" href="./" aria-label="{{ app.profile.displayName }}">{% include 'sigil.njk' %}<span>{{ app.profile.displayName }}</span></a>
       <p>{{ app.site.eyebrow }}</p>
       <span class="state-badge" id="state-label">{{ app.site.ui.stateDefault }}</span>
-      <button class="button secondary intro-sound" id="intro-sound" type="button" aria-describedby="intro-note" data-blocked-message="{{ app.site.ui.soundBlocked }}" hidden>{{ app.site.ui.resumeSound }}</button>
+      {% if app.effects.soundAvailable %}<button class="button secondary intro-sound" id="intro-sound" type="button" aria-describedby="intro-note" data-blocked-message="{{ app.site.ui.soundBlocked }}" hidden>{{ app.site.ui.resumeSound }}</button>{% endif %}
       {% if app.site.sections.length %}
       <nav class="section-nav{% if app.site.sections.length > 6 %} section-nav-wrapped{% endif %}" id="section-nav" aria-label="{{ app.site.ui.navigation }}" style="--nav-items:{{ app.site.sections.length }}">
         {% for section in app.site.sections %}
@@ -53,8 +53,10 @@
                 <label class="age-confirm"><input type="checkbox" id="age-confirm" required> <span>{{ app.site.warning.ageLabel }}</span></label>
                 <div class="entry-preferences">
                   <label>{{ icon('motion') }}<span>{{ app.site.warning.motion }}</span><input type="checkbox" id="entry-motion" aria-describedby="entry-motion-status"></label>
+                  {% if app.effects.soundAvailable %}
                   <label>{{ icon('sound') }}<span>{{ app.site.warning.sound }}</span><input type="checkbox" id="entry-sound"{% if not app.media.sound %} aria-describedby="sound-missing"{% endif %}></label>
                   {% if not app.media.sound %}<small id="sound-missing">{{ app.site.warning.soundMissing }}</small>{% endif %}
+                  {% endif %}
                   <p class="motion-note" id="entry-motion-status" role="status" hidden>{{ app.site.ui.entryMotionReduced }}</p>
                 </div>
                 <button class="button primary" id="enter" type="submit" disabled>{{ icon('enter') }}<span>{{ app.site.warning.enter }}</span></button>
@@ -90,8 +92,10 @@
           <fieldset class="preferences js-only">
             <legend>{{ app.site.ui.preferences }}</legend>
             <label><input type="checkbox" id="profile-motion" aria-describedby="profile-motion-status"> {{ app.site.ui.motion }}</label>
+            {% if app.effects.soundAvailable %}
             <label><input type="checkbox" id="profile-sound"> {{ app.site.ui.sound }}</label>
             <label class="volume-control" for="volume">{{ app.site.ui.volume }} <input type="range" id="volume" min="0" max="1" step="0.05" value="{{ app.effects.volume }}"></label>
+            {% endif %}
             <p class="motion-note" id="profile-motion-status" role="status" hidden>{{ app.site.ui.motionReduced }}</p>
           </fieldset>
         </article>

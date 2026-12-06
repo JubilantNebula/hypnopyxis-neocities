@@ -42,6 +42,9 @@ test('build aplica overrides, escapa textos y elimina recursos locales al recomp
     const image = 'assets/local/characters/left-static.png';
     await mkdir(path.join(root, 'src/assets/local/characters'), { recursive: true });
     await writeFile(path.join(root, 'src', image), Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64'));
+    await mkdir(path.join(root, 'src/assets/local/audio'), { recursive: true });
+    const audioPath = path.join(root, 'src/assets/local/audio/pendulum.mp3');
+    await writeFile(audioPath, 'GENERIC_AUDIO_FIXTURE');
     const build = publicOnly => {
       const result = spawnSync(process.execPath, [path.join(source, 'node_modules/@11ty/eleventy/cmd.cjs')], {
         cwd: root, encoding: 'utf8', env: { ...process.env, HYPNO_PUBLIC_BUILD: publicOnly ? '1' : '0' }
@@ -50,6 +53,9 @@ test('build aplica overrides, escapa textos y elimina recursos locales al recomp
     };
     build(false);
     let html = await readFile(path.join(root, '_site/index.html'), 'utf8');
+    for (const id of ['entry-sound', 'profile-sound', 'volume', 'intro-sound', 'sound-missing']) assert.equal(html.includes(`id="${id}"`), false);
+    assert.equal(html.includes('assets/local/audio/pendulum.mp3'), false);
+    await assert.rejects(access(path.join(root, '_site/assets/local/audio/pendulum.mp3')), { code: 'ENOENT' });
     assert.ok(html.includes('[TEST_OVERRIDE]'));
     assert.ok(html.includes('[TEST_WARNING]'));
     assert.ok(html.includes('[TEST_TAG]'));
@@ -82,6 +88,18 @@ test('build aplica overrides, escapa textos y elimina recursos locales al recomp
     assert.ok(css.includes('--dock-duration:600ms;'));
     assert.ok(css.includes('--intro-duration:1200ms;'));
     await access(path.join(root, '_site', image));
+    await local('effects', { durationMs: 1200, soundAvailable: true });
+    build(false);
+    html = await readFile(path.join(root, '_site/index.html'), 'utf8');
+    for (const id of ['entry-sound', 'profile-sound', 'volume', 'intro-sound']) assert.ok(html.includes(`id="${id}"`));
+    assert.ok(html.includes('assets/local/audio/pendulum.mp3'));
+    await access(path.join(root, '_site/assets/local/audio/pendulum.mp3'));
+    await local('effects', { durationMs: 1200, soundAvailable: false, soundEnabledByDefault: true });
+    build(false);
+    html = await readFile(path.join(root, '_site/index.html'), 'utf8');
+    assert.equal(html.includes('id="entry-sound"'), false);
+    assert.equal(html.includes('assets/local/audio/pendulum.mp3'), false);
+    await assert.rejects(access(path.join(root, '_site/assets/local/audio/pendulum.mp3')), { code: 'ENOENT' });
     build(true);
     html = await readFile(path.join(root, '_site/index.html'), 'utf8');
     assert.equal(html.includes('[TEST_OVERRIDE]'), false);

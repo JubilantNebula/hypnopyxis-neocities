@@ -37,4 +37,12 @@ Generates the same output using only example configuration and public placeholde
 
 Run `npm test` to check the project. See [HYPNO_PROJECT.md](HYPNO_PROJECT.md) for the specification and [AGENTS.md](AGENTS.md) for contributor rules.
 
+Sound is hidden and excluded from builds by default for Neocities free accounts. Set `soundAvailable` to `true` in an effects override only on hosting that accepts audio; playback remains opt-in.
+
+## Optional Neocities deployment
+
+After successful public checks, the workflow can build with JSON from GitHub Secrets and authorized images from a private Cloudflare R2 bucket. It uses an isolated temporary workspace, uploads only changed site files, verifies their remote hashes and retains unrelated files. No build artifacts are uploaded to GitHub.
+
+Start with the manual workflow's **dry_run** option. Automatic deployment after merges to protected `main` requires `NEOCITIES_DEPLOY_ENABLED=true`. See [deployment setup and testing](docs/deployment.md) for all Secret names, R2 paths and activation steps. `npm run deploy:check` validates the personalized pipeline without publishing; `npm run deploy` publishes with the same environment settings. Neither command changes your local configuration, private assets or `_site/`.
+
 Commit messages use English and Conventional Commits; see [CONTRIBUTING.md](CONTRIBUTING.md).
