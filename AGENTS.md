@@ -1,0 +1,27 @@
+# Project rules
+
+- Read HYPNO_PROJECT.md in full before modifying the site. It is the main specification.
+- Keep Eleventy, Nunjucks, semantic HTML, native CSS and vanilla JavaScript. Do not add dependencies without a concrete justification.
+- Centralize configuration: profile, site, theme, effects and assets in config/*.example.json. Optional *.local.json overrides are ignored by Git. Merge objects recursively; replace arrays and scalar values.
+- Do not duplicate configuration in templates, CSS or JS. Validate inputs and escape text; never include secrets in public output.
+- Preserve the default, transitioning and hypnotized states, entry without effects and the reading fallback without JS. Maintain visible focus, keyboard access, reduced motion from the first render and opt-in sound.
+- Keep the entry screen brief: an 18+ warning, a short summary, icons and a single "Enter" button. Do not display the informational disclaimer or a separate "Enter without effects" button; disabling "Animation" must open the profile directly, while also respecting reduced motion.
+- When reloading an accepted session, replay the introduction if motion is enabled and the browser permits it; without effects or with reduced motion, open the profile directly. Do not replay it when navigating between anchors. Attempt audio on reload only if it is already enabled; if the browser blocks playback, offer a button to enable it and preserve the animation's progress.
+- Check responsive layouts at 1440, 768 and 375 px; characters must not cover text or controls. Do not alter the proportions or content of original assets.
+- On mobile, hide characters on the warning screen; during the transition, place them at the sides with the pendulum in front; in the profile, place them beside the centered name. Display complete images with object-fit: contain. Skip animated position and size changes with reduced motion.
+- Apply both characters' initial positions and sizes before enabling their transitions; they must not appear to grow or move from zero coordinates and dimensions.
+- Give characters prominence on mobile: use wide side columns, make use of margins and allow more presentation height. The owner prefers this extra space over small images. Keep the name readable and controls unobstructed.
+- During the mobile introduction, allow wider characters and overlap behind the pendulum, aligning images toward their outer edge when space is limited. When revealing the profile, restore their framing beside the name. Keep sizes and vertical adjustment configurable in theme.
+- Maintain a single set of anchor navigation links: in the fixed desktop header and a fixed bottom bar on mobile, with icons, configurable labels and an accessible active section indicator. Reserve space for the bar and offset the header when navigating, without covering content or controls. Do not use tab roles while sections remain anchors on a single page.
+- Keep separate palettes for default (nearly monochrome), transitioning and hypnotized; configure colors and sizes in theme, and timing in effects.
+- The owner's requested visual direction: a restrained masculine profile, upright, firm typography, a graphite base and brass and green details tied to local assets. Preserve multicolor accents and the pendulum; avoid romantic italics, decorative hearts and excessive stars in the interface. Do not recolor private assets.
+- Do not invent personal information: retain identifiable placeholders until the owner supplies details.
+- Interests support plain text and `{label, icon}` objects. Preserve compatibility with the previous format, validate icon keys and use original decorative SVGs, without external dependencies or changes to the owner's text.
+- Maintain configurable credits per resource, with a source, optional link and note; validate links and escape text. Actual third-party resource names and links belong only in the ignored local override; examples, documentation and tests use generic data.
+- Do not alter the user's local files or overwrite existing configuration without permission.
+- src/assets/local/, references/, config/*.local.json, .env and _site/ are private or generated. Never include their contents in Git, documentation, tests, screenshots or public artifacts. Use only generic identifiers for third-party resources.
+- Before any commit, review git status, git diff, git ls-files and git check-ignore; report any private assets already tracked. .gitignore does not remove history.
+- Write commit subjects, bodies and footers in English using Conventional Commits. Follow CONTRIBUTING.md when drafting or creating commits; it defines the format, types, scopes and examples.
+- Run npm test, npm run build and npm run build:public when changing behavior or configuration. Document relevant changes in README.md.
+- Do not publish, create remotes, push or deploy without explicit authorization. Do not rewrite history, force push or choose a license without authorization.
+- The public build and CI must work with examples and without private assets. Do not add automatic deployment or upload build artifacts in CI.

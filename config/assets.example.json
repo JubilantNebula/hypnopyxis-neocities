@@ -1,0 +1,19 @@
+{
+  "left": {
+    "default": "assets/local/characters/left-default.gif",
+    "active": "assets/local/characters/left-active.gif",
+    "defaultStill": "assets/local/characters/left-default.png",
+    "activeStill": "assets/local/characters/left-active.png",
+    "fallback": "assets/placeholders/left.svg"
+  },
+  "right": {
+    "default": "assets/local/characters/right-default.gif",
+    "active": "assets/local/characters/right-active.gif",
+    "defaultStill": "assets/local/characters/right-default.png",
+    "activeStill": "assets/local/characters/right-active.png",
+    "fallback": "assets/placeholders/right.svg"
+  },
+  "sound": "assets/local/audio/pendulum.mp3",
+  "avatar": "assets/local/images/avatar.png",
+  "avatarFallback": "assets/placeholders/avatar.svg"
+}

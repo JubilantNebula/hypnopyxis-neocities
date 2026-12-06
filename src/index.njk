@@ -1,0 +1,112 @@
+{% from 'interface-icon.njk' import icon %}
+<!doctype html>
+<html lang="{{ app.site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{{ app.site.title }}</title>
+  <meta name="description" content="{{ app.site.description }}">
+  <link rel="icon" type="image/svg+xml" href="assets/placeholders/avatar.svg">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/boot.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body data-state="default" data-motion="off"{% if not app.theme.decoration.spirals %} class="no-spirals"{% endif %}>
+  <a class="skip-link" href="#profile">{{ app.site.ui.skipContent }}</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="{{ app.profile.displayName }}">{% include 'sigil.njk' %}<span>{{ app.profile.displayName }}</span></a>
+      <p>{{ app.site.eyebrow }}</p>
+      <span class="state-badge" id="state-label">{{ app.site.ui.stateDefault }}</span>
+      <button class="button secondary intro-sound" id="intro-sound" type="button" aria-describedby="intro-note" data-blocked-message="{{ app.site.ui.soundBlocked }}" hidden>{{ app.site.ui.resumeSound }}</button>
+      {% if app.site.sections.length %}
+      <nav class="section-nav{% if app.site.sections.length > 6 %} section-nav-wrapped{% endif %}" id="section-nav" aria-label="{{ app.site.ui.navigation }}" style="--nav-items:{{ app.site.sections.length }}">
+        {% for section in app.site.sections %}
+        <a href="#{{ section.id }}" data-section="{{ section.id }}" aria-label="{{ section.label }}"{% if loop.first %} aria-current="location"{% endif %}>
+          {% include 'navigation-icon.njk' %}
+          <span class="nav-label-full">{{ section.label }}</span><span class="nav-label-short" aria-hidden="true">{{ section.navLabel or section.label }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+      {% endif %}
+    </header>
+    <main class="universe">
+      {% for side in ['left', 'right'] %}
+      <aside class="character character-{{ side }}" aria-hidden="true">
+        <div class="character-frame"><img data-character="{{ side }}" src="{{ app.media[side].defaultStill or app.media[side].fallback }}" data-fallback="{{ app.media[side].fallback }}" width="220" height="350" alt=""><span class="character-orbit"></span></div>
+        {% if app.theme.decoration.stars %}<span class="side-stars">✦ &nbsp; · &nbsp; ✧</span>{% endif %}
+      </aside>
+      {% endfor %}
+      <div class="center-column">
+        <section class="gate" id="gate" aria-labelledby="gate-title">
+          <div class="window">
+            <div class="gate-body">
+              <div class="gate-heading">
+                <span class="entry-emblem" aria-hidden="true">{% include 'sigil.njk' %}</span>
+                <div><p class="eyebrow">{{ app.site.warning.badge }}</p><h1 id="gate-title" tabindex="-1">{{ app.site.warning.title }}</h1></div>
+              </div>
+              <p class="gate-summary">{{ app.site.warning.body }}</p>
+              <p class="sensitivity">{{ icon('warning') }}<span>{{ app.site.warning.sensitivity }}</span></p>
+              <form id="entry-form" class="js-only">
+                <label class="age-confirm"><input type="checkbox" id="age-confirm" required> <span>{{ app.site.warning.ageLabel }}</span></label>
+                <div class="entry-preferences">
+                  <label>{{ icon('motion') }}<span>{{ app.site.warning.motion }}</span><input type="checkbox" id="entry-motion" aria-describedby="entry-motion-status"></label>
+                  <label>{{ icon('sound') }}<span>{{ app.site.warning.sound }}</span><input type="checkbox" id="entry-sound"{% if not app.media.sound %} aria-describedby="sound-missing"{% endif %}></label>
+                  {% if not app.media.sound %}<small id="sound-missing">{{ app.site.warning.soundMissing }}</small>{% endif %}
+                  <p class="motion-note" id="entry-motion-status" role="status" hidden>{{ app.site.ui.entryMotionReduced }}</p>
+                </div>
+                <button class="button primary" id="enter" type="submit" disabled>{{ icon('enter') }}<span>{{ app.site.warning.enter }}</span></button>
+              </form>
+              <div class="static-only"><p class="no-script">{{ app.site.ui.noScript }}</p><a class="button primary" href="#profile">{{ app.site.ui.staticEntry }}</a></div>
+              <button class="text-button js-only" id="exit" type="button">{{ icon('exit') }}<span>{{ app.site.warning.exit }}</span></button>
+            </div>
+          </div>
+        </section>
+        <section class="intro-screen" id="intro" aria-labelledby="intro-title" hidden>
+          <div class="intro-stage">
+            <div class="character-slot intro-slot-left" data-character-slot="intro-left" aria-hidden="true"></div>
+            <div class="pendulum-anchor">{% include 'coin.njk' %}</div>
+            <div class="character-slot intro-slot-right" data-character-slot="intro-right" aria-hidden="true"></div>
+          </div>
+          <h1 id="intro-title" tabindex="-1">{{ app.site.ui.transition }}</h1>
+          <p id="intro-note" role="status">{{ app.site.ui.transitionNote }}</p>
+          <button class="button secondary" id="skip-intro" type="button">{{ app.site.ui.skipIntro }}</button>
+        </section>
+        <article class="profile" id="profile" tabindex="-1" aria-labelledby="profile-title">
+          <div class="profile-hero">
+            <p class="eyebrow">{{ app.site.ui.profileLabel }}</p>
+            <div class="profile-heading">
+              <div class="character-slot" data-character-slot="profile-left" aria-hidden="true"></div>
+              <h1 id="profile-title">{{ app.profile.displayName }}</h1>
+              <div class="character-slot" data-character-slot="profile-right" aria-hidden="true"></div>
+            </div>
+            <p class="profile-subtitle">{{ app.profile.subtitle }}</p>
+            <div class="tiny-divider" aria-hidden="true"></div>
+            <h2>{{ app.site.welcome }}</h2><p>{{ app.site.intro }}</p>
+          </div>
+          <div class="profile-content">{% for section in app.site.sections %}{% include 'section.njk' %}{% endfor %}</div>
+          <fieldset class="preferences js-only">
+            <legend>{{ app.site.ui.preferences }}</legend>
+            <label><input type="checkbox" id="profile-motion" aria-describedby="profile-motion-status"> {{ app.site.ui.motion }}</label>
+            <label><input type="checkbox" id="profile-sound"> {{ app.site.ui.sound }}</label>
+            <label class="volume-control" for="volume">{{ app.site.ui.volume }} <input type="range" id="volume" min="0" max="1" step="0.05" value="{{ app.effects.volume }}"></label>
+            <p class="motion-note" id="profile-motion-status" role="status" hidden>{{ app.site.ui.motionReduced }}</p>
+          </fieldset>
+        </article>
+        <section class="neutral" id="neutral" hidden>
+          <span class="entry-emblem" aria-hidden="true">{% include 'sigil.njk' %}</span>
+          <h1 id="neutral-title" tabindex="-1">{{ app.site.ui.neutralTitle }}</h1>
+          <p>{{ app.site.ui.neutralBody }}</p>
+          <button class="button secondary" id="return" type="button">{{ app.site.ui.return }}</button>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">{{ app.site.footer }}</footer>
+  </div>
+  <span id="active-label" hidden>{{ app.site.ui.stateActive }}</span>
+  <script type="application/json" id="app-options">{{ app.client | jsonForHtml | safe }}</script>
+  <script type="application/json" id="exit-url">{{ app.site.exitUrl | jsonForHtml | safe }}</script>
+</body>
+</html>

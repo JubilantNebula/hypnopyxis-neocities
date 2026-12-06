@@ -1,0 +1,11 @@
+{
+  "durationMs": 4000,
+  "dockDurationMs": 900,
+  "pendulumCycles": 2,
+  "swingDegrees": 25,
+  "mobileSwingDegrees": 12,
+  "soundEnabledByDefault": false,
+  "motionEnabledByDefault": true,
+  "volume": 0.25,
+  "allowSkip": true
+}

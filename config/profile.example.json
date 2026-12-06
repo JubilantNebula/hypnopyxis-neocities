@@ -1,0 +1,21 @@
+{
+  "displayName": "Hypno",
+  "subtitle": "[Perfil de roleplay · Completar descripción]",
+  "bio": "[Completar presentación: quién eres y qué te gustaría compartir.]",
+  "avatarEnabled": true,
+  "lookingFor": "[Completar qué buscas, tu estilo de escritura y tus preferencias de roleplay.]",
+  "tags": [
+    { "label": "Principales", "items": ["[Tu tag]", "[Tu temática]"] },
+    { "label": "Secundarios", "items": [] },
+    { "label": "Según la historia", "items": [] }
+  ],
+  "boundaries": ["[Completar límites y condiciones antes de iniciar una historia.]"],
+  "hobbies": [
+    { "label": "[Informática: completar intereses]", "icon": "code" },
+    { "label": "[Videojuegos competitivos: completar intereses]", "icon": "gaming" }
+  ],
+  "links": [],
+  "credits": [
+    { "resource": "[Recurso utilizado]", "source": "[Autor o fuente]", "url": "", "note": "" }
+  ]
+}

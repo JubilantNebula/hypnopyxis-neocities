@@ -1,0 +1,4 @@
+{
+  "sonarlint.analysisExcludesStandalone": "**/node_modules/**,**/_site/**,**/src/assets/local/**,**/config/*.local.json,**/references/**,**/private-checks/**,**/.git/**,**/.env,**/.env.*",
+  "sonarlint.testFilePattern": "**/test/**"
+}

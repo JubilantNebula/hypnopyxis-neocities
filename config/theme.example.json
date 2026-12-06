@@ -1,0 +1,23 @@
+{
+  "palettes": {
+    "default": { "background": "#101114", "surface": "#181a1f", "text": "#e4e5e9", "muted": "#b3b5be", "border": "#363941", "accent": "#b9b5ac", "pink": "#b9b5ac", "cyan": "#b9b5ac", "yellow": "#b9b5ac", "green": "#b9b5ac", "violet": "#b9b5ac" },
+    "transitioning": { "background": "#15141b", "surface": "#1c1b23", "text": "#ece8ed", "muted": "#c1bac6", "border": "#514953", "accent": "#c2a47c", "pink": "#ba82b0", "cyan": "#7ebdc1", "yellow": "#d6ab70", "green": "#9caf8f", "violet": "#8c75b6" },
+    "hypnotized": { "background": "#13131b", "surface": "#1c1d28", "text": "#eeedf3", "muted": "#bdc0ce", "border": "#494454", "accent": "#dfb579", "pink": "#d88bbf", "cyan": "#6fd0d4", "yellow": "#e6ba72", "green": "#9fc194", "violet": "#a18de1" }
+  },
+  "fonts": { "body": "system", "heading": "system", "detail": "mono" },
+  "layout": {
+    "maxWidthPx": 3200,
+    "contentWidthPx": 540,
+    "characterWidthPx": 1200,
+    "characterHeightPx": 1600,
+    "characterViewportInsetPx": 8,
+    "panelRadiusPx": 4,
+    "mobileCharacterZoom": 1,
+    "mobileCharacterIntroZoom": 1,
+    "mobileCharacterIntroWidthPercent": 66,
+    "mobileCharacterIntroLiftPx": 24,
+    "mobileCharacterMaxHeightVh": 52,
+    "mobileNameWidthPercent": 25
+  },
+  "decoration": { "spirals": true, "stars": false }
+}

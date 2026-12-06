@@ -1,0 +1,11 @@
+node_modules/
+_site/
+.env
+.env.*
+!.env.example
+/config/*.local.json
+/src/assets/local/
+/references/
+/private-checks/
+.DS_Store
+*.log

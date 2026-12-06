@@ -1,0 +1,35 @@
+{% from 'interface-icon.njk' import icon %}
+<section id="{{ section.id }}" class="profile-section" aria-labelledby="{{ section.id }}-title" tabindex="-1">
+  <p class="eyebrow">{{ section.kicker }}</p>
+  <h2 id="{{ section.id }}-title">{{ section.label }}</h2>
+  {% if section.id == 'about' %}
+    <div class="about-content">
+      {% if app.profile.avatarEnabled %}<img class="avatar" src="{{ app.media.avatar or app.media.avatarFallback }}" data-fallback="{{ app.media.avatarFallback }}" alt="" width="82" height="82" loading="lazy">{% endif %}
+      <p class="preserve-lines">{{ app.profile.bio or app.site.ui.empty }}</p>
+    </div>
+  {% elif section.id == 'looking' %}
+    <p class="preserve-lines">{{ app.profile.lookingFor or app.site.ui.empty }}</p>
+  {% elif section.id == 'tags' %}
+    <div class="tag-groups">
+    {% for category in app.profile.tags %}
+      <div><h3>{{ category.label }}</h3><ul class="tags">{% for tag in category.items %}<li>{{ tag }}</li>{% else %}<li class="empty-tag">{{ app.site.ui.empty }}</li>{% endfor %}</ul></div>
+    {% else %}<p>{{ app.site.ui.empty }}</p>{% endfor %}
+    </div>
+  {% elif section.id == 'boundaries' %}
+    <ul class="simple-list boundary-list">{% for item in app.profile.boundaries %}<li>{{ item }}</li>{% else %}<li>{{ app.site.ui.empty }}</li>{% endfor %}</ul>
+  {% elif section.id == 'beyond' %}
+    <ul class="hobby-list">{% for item in app.profile.hobbies %}<li>{{ icon(item.icon) }}<span>{{ item.label }}</span></li>{% else %}<li>{{ icon('interest') }}<span>{{ app.site.ui.empty }}</span></li>{% endfor %}</ul>
+  {% elif section.id == 'contact' %}
+    <ul class="contact-links">{% for link in app.profile.links %}<li><a href="{{ link.url }}" rel="noopener noreferrer">{{ link.label }}</a></li>{% else %}<li class="empty-copy">{{ app.site.ui.linksEmpty }}</li>{% endfor %}</ul>
+  {% elif section.id == 'credits' %}
+    <ul class="credits-list">
+    {% for credit in app.profile.credits %}
+      <li>
+        <h3>{{ credit.resource }}</h3>
+        <p class="credit-source">{{ app.site.ui.creditSource }}: {% if credit.url %}<a href="{{ credit.url }}" rel="noopener noreferrer">{{ credit.source }}</a>{% else %}<span>{{ credit.source }}</span>{% endif %}</p>
+        {% if credit.note.trim() %}<p class="credit-note preserve-lines">{{ credit.note }}</p>{% endif %}
+      </li>
+    {% else %}<li class="empty-copy">{{ app.site.ui.creditsEmpty }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+</section>

@@ -1,0 +1,102 @@
+{
+  "lang": "es",
+  "title": "Hypno · Perfil personal",
+  "description": "Un rincón personal dedicado al roleplay, los intereses y las historias por compartir.",
+  "eyebrow": "Roleplay · Intereses · Contacto",
+  "welcome": "Hablemos de historias.",
+  "intro": "Un perfil para encontrar afinidades y empezar una buena historia.",
+  "footer": "Cada historia empieza con una conversación.",
+  "exitUrl": "",
+  "warning": {
+    "badge": "+18 · Roleplay",
+    "title": "Antes de entrar…",
+    "body": "Perfil personal con animaciones y espirales.",
+    "sensitivity": "Si eres sensible a la luz o al movimiento, desactiva la animación.",
+    "ageLabel": "Tengo 18 años o más.",
+    "disclaimer": "Esta confirmación es informativa: no verifica la edad ni constituye un control de acceso seguro.",
+    "enter": "Entrar",
+    "reduced": "Entrar sin efectos",
+    "exit": "Salir",
+    "sound": "Sonido",
+    "motion": "Animación",
+    "soundMissing": "Sonido no disponible."
+  },
+  "ui": {
+    "skipContent": "Saltar al contenido",
+    "navigation": "Explorar el perfil",
+    "preferences": "A tu ritmo",
+    "motion": "Animaciones",
+    "motionReduced": "Tu sistema o navegador solicita movimiento reducido, por eso las animaciones están desactivadas. Para ver los GIFs, habilita las animaciones en sus preferencias. Sin imágenes estáticas, se muestran los placeholders.",
+    "sound": "Sonido",
+    "resumeSound": "Activar sonido",
+    "soundBlocked": "El navegador bloqueó el sonido. Puedes activarlo desde la cabecera o continuar sin él.",
+    "volume": "Volumen",
+    "skipIntro": "Omitir introducción",
+    "transition": "Entrando en sintonía…",
+    "transitionNote": "Puedes omitir esta entrada en cualquier momento.",
+    "profileLabel": "Perfil personal · Roleplay",
+    "empty": "[Por completar]",
+    "linksEmpty": "[Los enlaces aparecerán aquí cuando estén configurados.]",
+    "noScript": "JavaScript no está disponible. Puedes leer el perfil estático, sin animaciones ni sonido; ten presente el aviso para mayores de 18 años.",
+    "staticEntry": "Tengo 18 años o más: leer sin efectos",
+    "neutralTitle": "Hasta la próxima.",
+    "neutralBody": "Has salido del perfil.",
+    "return": "Volver al aviso",
+    "stateDefault": "En pausa",
+    "stateActive": "Perfil revelado",
+    "entryMotionReduced": "Movimiento reducido activado en tu navegador.",
+    "creditSource": "Fuente",
+    "creditsEmpty": "[Añade aquí los créditos de los recursos utilizados.]"
+  },
+  "sections": [
+    {
+      "id": "about",
+      "label": "Sobre mí",
+      "navLabel": "Perfil",
+      "kicker": "Presentación",
+      "visible": true
+    },
+    {
+      "id": "looking",
+      "label": "Lo que busco",
+      "navLabel": "Roleplay",
+      "kicker": "Estilo y preferencias",
+      "visible": true
+    },
+    {
+      "id": "tags",
+      "label": "Intereses & tags",
+      "navLabel": "Tags",
+      "kicker": "Temáticas y afinidades",
+      "visible": true
+    },
+    {
+      "id": "boundaries",
+      "label": "Límites",
+      "navLabel": "Límites",
+      "kicker": "Acuerdos",
+      "visible": true
+    },
+    {
+      "id": "beyond",
+      "label": "Fuera del roleplay",
+      "navLabel": "Extras",
+      "kicker": "Otros intereses",
+      "visible": true
+    },
+    {
+      "id": "contact",
+      "label": "Contacto & enlaces",
+      "navLabel": "Enlaces",
+      "kicker": "Dónde encontrarme",
+      "visible": true
+    },
+    {
+      "id": "credits",
+      "label": "Créditos & recursos",
+      "navLabel": "Créditos",
+      "kicker": "Procedencia",
+      "visible": true
+    }
+  ]
+}
