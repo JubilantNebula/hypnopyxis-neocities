@@ -2,6 +2,13 @@ name: Public build
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate Secrets, R2 and the personalized build without publishing
+        type: boolean
+        required: true
+        default: true
 permissions:
   contents: read
 jobs:
@@ -21,3 +28,61 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run build:public
+  deploy:
+    name: Neocities
+    needs: build
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && vars.NEOCITIES_DEPLOY_ENABLED == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: neocities
+    concurrency:
+      group: neocities-production
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Skip commits superseded on main
+        id: current
+        shell: bash
+        run: |
+          git fetch origin main --depth=1
+          if [[ "$(git rev-parse FETCH_HEAD)" == "$GITHUB_SHA" ]]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "A newer commit is on main; its workflow will publish the current site."
+          fi
+      - uses: actions/setup-node@v7.2.0
+        if: steps.current.outputs.deploy == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        if: steps.current.outputs.deploy == 'true'
+      - name: Build with Secrets and private R2 assets
+        if: steps.current.outputs.deploy == 'true'
+        shell: bash
+        env:
+          HYPNO_PROFILE_JSON: ${{ secrets.HYPNO_PROFILE_JSON }}
+          HYPNO_SITE_JSON: ${{ secrets.HYPNO_SITE_JSON }}
+          HYPNO_THEME_JSON: ${{ secrets.HYPNO_THEME_JSON }}
+          HYPNO_EFFECTS_JSON: ${{ secrets.HYPNO_EFFECTS_JSON }}
+          HYPNO_ASSETS_JSON: ${{ secrets.HYPNO_ASSETS_JSON }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PREFIX: ${{ vars.R2_PREFIX }}
+          NEOCITIES_API_KEY: ${{ secrets.NEOCITIES_API_KEY }}
+          DEPLOY_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [[ "$DEPLOY_DRY_RUN" == "true" ]]; then
+            npm run deploy:check
+          else
+            npm run deploy
+          fi

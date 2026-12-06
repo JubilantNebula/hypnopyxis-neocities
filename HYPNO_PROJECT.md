@@ -145,6 +145,7 @@ Example effects override:
   "pendulumCycles": 2,
   "swingDegrees": 25,
   "mobileSwingDegrees": 12,
+  "soundAvailable": false,
   "soundEnabledByDefault": false,
   "motionEnabledByDefault": true,
   "volume": 0.25,
@@ -234,9 +235,9 @@ _site/
 
 `.env.example` contains only variable names and empty or fictional values; no credentials are required for the MVP. Check `git status`, `git diff`, `git ls-files` and `git check-ignore` before any commit. Report private files already tracked; do not assume .gitignore removes them from history. Do not rewrite history or force push without authorization.
 
-Keep GitHub Actions CI running `npm ci`, `npm test`, `npm run build` and `npm run build:public` with public example configuration and no private assets. Use minimal read permissions. Do not upload build artifacts or configure automatic deployment. Do not choose a license for third-party resources or the project without consulting the owner.
+Keep GitHub Actions CI running `npm ci`, `npm test`, `npm run build` and `npm run build:public` with public example configuration and no private assets. Use minimal read permissions. Do not upload build artifacts. The owner has authorized an optional Neocities deployment after integration into protected `main`: retrieve configuration from GitHub Secrets and authorized images from a private R2 bucket in an isolated temporary workspace. Keep deployment credentials out of pull-request checks, compiled output, caches and logs. Enable automatic deployment only through the documented repository variable. See [deployment setup](docs/deployment.md). Do not choose a license for third-party resources or the project without consulting the owner.
 
-Workflow: local changes -> git diff review -> tests and builds -> commit public code/configuration -> authorized push. Local overrides and assets are not versioned: keep a separate private backup. To publish on Neocities, build locally and upload only authorized files from `_site/`. Never upload `.env`, private source files or references. Any future automated deployment must explicitly resolve how to obtain authorized assets without exposing them on GitHub.
+Workflow: local changes -> git diff review -> tests and builds -> commit public code/configuration -> authorized push. Local overrides and assets are not versioned: keep a separate private backup. To publish on Neocities, build locally and upload only authorized files from `_site/`, or activate the documented Secrets/R2 workflow. Never upload `.env`, private source files or references. The private deployment must provide a dry run without Neocities uploads, preserve existing local files, reject audio for free accounts and verify the uploaded output. Branch rules enforce PR approval before merge; the workflow itself triggers after checks on `main` succeed.
 
 ## 10. Accessibility and robustness
 

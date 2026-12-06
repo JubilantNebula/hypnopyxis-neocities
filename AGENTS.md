@@ -24,4 +24,4 @@
 - Write commit subjects, bodies and footers in English using Conventional Commits. Follow CONTRIBUTING.md when drafting or creating commits; it defines the format, types, scopes and examples.
 - Run npm test, npm run build and npm run build:public when changing behavior or configuration. Document relevant changes in README.md.
 - Do not publish, create remotes, push or deploy without explicit authorization. Do not rewrite history, force push or choose a license without authorization.
-- The public build and CI must work with examples and without private assets. Do not add automatic deployment or upload build artifacts in CI.
+- The public build and CI must work with examples and without private assets. The owner-authorized Neocities deployment is separate from public checks, uses GitHub Secrets and a private R2 bucket, and must remain opt-in. Never upload build artifacts to GitHub or expose deployment credentials to pull requests. See docs/deployment.md.

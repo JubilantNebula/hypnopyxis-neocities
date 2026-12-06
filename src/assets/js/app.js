@@ -3,7 +3,7 @@ function readPreferences(storage, effects) {
   try { saved = JSON.parse(storage.read('localStorage', 'hypno.preferences.v1')) || {}; } catch { /* Usar valores iniciales. */ }
   return {
     motion: typeof saved.motion === 'boolean' ? saved.motion : effects.motionEnabledByDefault,
-    sound: typeof saved.sound === 'boolean' ? saved.sound : effects.soundEnabledByDefault,
+    sound: effects.soundAvailable && (typeof saved.sound === 'boolean' ? saved.sound : effects.soundEnabledByDefault),
     volume: typeof saved.volume === 'number' && Number.isFinite(saved.volume) ? Math.max(0, Math.min(1, saved.volume)) : effects.volume
   };
 }
@@ -48,6 +48,7 @@ function initialize() {
   };
 
   function setSoundBlocked(blocked) {
+    if (!introSound) return;
     const restoreFocus = !blocked && document.activeElement === introSound;
     introSound.hidden = !blocked;
     $('#state-label').hidden = blocked;
@@ -159,17 +160,21 @@ function initialize() {
       $( `#${id}` ).disabled = motionQuery.matches;
     }
     for (const id of ['entry-sound', 'profile-sound']) {
-      $( `#${id}` ).checked = preferences.sound && Boolean(assets.sound) && !soundFailed;
-      $( `#${id}` ).disabled = !assets.sound || soundFailed;
+      const control = $(`#${id}`);
+      if (!control) continue;
+      control.checked = preferences.sound && Boolean(assets.sound) && !soundFailed;
+      control.disabled = !assets.sound || soundFailed;
     }
-    $('#volume').value = preferences.volume;
-    $('#volume').disabled = !assets.sound || soundFailed;
+    if ($('#volume')) {
+      $('#volume').value = preferences.volume;
+      $('#volume').disabled = !assets.sound || soundFailed;
+    }
     if (audio) audio.volume = preferences.volume;
     updateCharacters();
   }
 
   function playSound() {
-    if (!assets.sound || !preferences.sound || !moving() || soundFailed) return;
+    if (!effects.soundAvailable || !assets.sound || !preferences.sound || !moving() || soundFailed) return;
     const attempt = ++soundAttempt;
     const failed = error => {
       if (attempt !== soundAttempt) return;
@@ -260,7 +265,7 @@ function initialize() {
     });
     $('#entry-form').addEventListener('submit', event => { event.preventDefault(); enter(); });
     $('#skip-intro').addEventListener('click', () => reveal());
-    introSound.addEventListener('click', () => { if (state === 'transitioning') playSound(); });
+    introSound?.addEventListener('click', () => { if (state === 'transitioning') playSound(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && state === 'transitioning') reveal(); });
     $('#exit').addEventListener('click', () => {
       stopSound();
@@ -281,7 +286,7 @@ function initialize() {
       });
     }
     for (const id of ['entry-sound', 'profile-sound']) {
-      $(`#${id}`).addEventListener('change', event => {
+      $(`#${id}`)?.addEventListener('change', event => {
         preferences.sound = event.target.checked;
         save();
         if (!preferences.sound) stopSound();
@@ -289,7 +294,7 @@ function initialize() {
         syncControls();
       });
     }
-    $('#volume').addEventListener('input', event => { preferences.volume = Number(event.target.value); save(); syncControls(); });
+    $('#volume')?.addEventListener('input', event => { preferences.volume = Number(event.target.value); save(); syncControls(); });
     motionQuery.addEventListener('change', () => {
       if (!moving()) stopSound();
       if (!moving() && state === 'transitioning') reveal();

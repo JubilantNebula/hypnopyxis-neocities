@@ -184,7 +184,7 @@ export async function assetManifest(config, root = process.cwd(), publicOnly = p
   const [left, right, sound, avatar, avatarFallback] = await Promise.all([
     resolveCharacterAssets(config.assets.left, options),
     resolveCharacterAssets(config.assets.right, options),
-    resolveAsset(config.assets.sound, options),
+    config.effects.soundAvailable ? resolveAsset(config.assets.sound, options) : null,
     config.profile.avatarEnabled ? resolveAsset(config.assets.avatar, { ...options, still: true }) : null,
     resolveAsset(config.assets.avatarFallback, { ...options, required: true, still: true })
   ]);

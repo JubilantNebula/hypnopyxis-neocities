@@ -4,6 +4,7 @@
   "pendulumCycles": 2,
   "swingDegrees": 25,
   "mobileSwingDegrees": 12,
+  "soundAvailable": false,
   "soundEnabledByDefault": false,
   "motionEnabledByDefault": true,
   "volume": 0.25,
