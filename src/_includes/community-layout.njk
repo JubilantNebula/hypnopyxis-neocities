@@ -1,0 +1,11 @@
+<div class="profile-content" data-integrated-sections>
+  {% for section in app.site.sections %}
+    {% if section.id == 'community-metrics' %}
+      {% include 'community-metrics.njk' %}
+    {% elif section.id == 'community' %}
+      {% include 'community.njk' %}
+    {% else %}
+      {% include 'section.njk' %}
+    {% endif %}
+  {% endfor %}
+</div>

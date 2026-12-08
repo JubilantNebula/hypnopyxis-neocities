@@ -76,6 +76,17 @@ test('build aplica overrides, escapa textos y elimina recursos locales al recomp
     assert.equal(html.includes('<script>alert('), false);
     assert.ok(html.indexOf('<section id="tags"') < html.indexOf('<section id="about"'));
     assert.equal(html.includes('<section id="looking"'), false);
+    const metricsPosition = html.indexOf('<section id="community-metrics"');
+    const commentsPosition = html.indexOf('<section id="community"');
+    assert.ok(metricsPosition > html.indexOf('<section id="about"'));
+    assert.ok(metricsPosition < html.indexOf('<section id="beyond"'));
+    assert.ok(commentsPosition < html.indexOf('<section id="credits"'));
+    assert.ok(html.indexOf('data-section="community-metrics"') > html.indexOf('data-section="about"'));
+    assert.ok(html.indexOf('data-section="community"') < html.indexOf('data-section="credits"'));
+    assert.equal((html.match(/data-section=/g) ?? []).length, 6);
+    const metricsMarkup = html.slice(metricsPosition, html.indexOf('</section>', metricsPosition));
+    for (const name of ['people', 'ongoing', 'completed']) assert.ok(metricsMarkup.includes(`data-metric="${name}"`));
+    assert.equal(metricsMarkup.includes('data-metric="roleplays"'), false);
     assert.ok(html.includes('data-section="tags"'));
     assert.equal(html.includes('data-section="looking"'), false);
     assert.ok(html.includes('class="nav-icon"'));
@@ -103,6 +114,8 @@ test('build aplica overrides, escapa textos y elimina recursos locales al recomp
     build(true);
     html = await readFile(path.join(root, '_site/index.html'), 'utf8');
     assert.equal(html.includes('[TEST_OVERRIDE]'), false);
+    assert.ok(html.includes('section-nav-expanded'));
+    assert.equal((html.match(/data-section=/g) ?? []).length, 9);
     assert.equal(html.includes('[LEGACY_HOBBY]'), false);
     assert.equal(html.includes('[TEST_SOURCE]'), false);
     assert.equal(html.includes('[TEST_CREDIT_NOTE]'), false);

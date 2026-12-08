@@ -1,0 +1,14 @@
+{% if app.site.community.enabled %}
+<section id="community-metrics" class="profile-section community-summary" aria-labelledby="community-metrics-title" tabindex="-1" data-community-metrics data-unavailable-text="{{ app.site.community.errorText }}">
+  <p class="eyebrow">{{ app.site.community.metricsKicker }}</p>
+  <h2 id="community-metrics-title">{{ app.site.community.metricsTitle }}</h2>
+  <div class="community-stats" data-community-stats hidden>
+    <div><strong data-metric="people">—</strong><span>{{ app.site.community.peopleLabel }}</span></div>
+    <div><strong data-metric="ongoing">—</strong><span>{{ app.site.community.ongoingLabel }}</span></div>
+    <div><strong data-metric="completed">—</strong><span>{{ app.site.community.completedLabel }}</span></div>
+  </div>
+  <output class="community-status js-only" data-community-status>{{ app.site.community.metricsIdleText }}</output>
+  <button type="button" class="button secondary community-retry" data-community-retry hidden>{{ app.site.community.retryLabel }}</button>
+  <noscript><p class="community-note">{{ app.site.community.staticText }}</p></noscript>
+</section>
+{% endif %}

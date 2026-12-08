@@ -1,0 +1,18 @@
+{% if app.site.community.enabled %}
+<section id="community" class="profile-section community" aria-labelledby="community-title" tabindex="-1" data-community data-unavailable-text="{{ app.site.community.errorText }}">
+  <p class="eyebrow">{{ app.site.community.kicker }}</p>
+  <h2 id="community-title">{{ app.site.community.title }}</h2>
+  <p>{{ app.site.community.description }}</p>
+  <p class="community-note">{{ app.site.community.activityNote }}</p>
+  <output class="community-status js-only" data-community-status>{{ app.site.community.idleText }}</output>
+  <noscript><p class="community-note">{{ app.site.community.staticText }}</p></noscript>
+  <div class="community-people" data-community-people></div>
+  <div class="community-actions">
+    <button type="button" class="button secondary" data-community-more hidden>{{ app.site.community.moreLabel }}</button>
+    <button type="button" class="button secondary" data-community-retry hidden>{{ app.site.community.retryLabel }}</button>
+    <a class="button secondary" href="{{ app.site.community.baseUrl }}/entrar/" data-community-portal>{{ app.site.community.portalLabel }} ↗</a>
+  </div>
+  <p class="community-note">{{ app.site.community.privacyNote }}</p>
+  <script type="application/json" id="community-options">{{ app.site.community | jsonForHtml | safe }}</script>
+</section>
+{% endif %}
