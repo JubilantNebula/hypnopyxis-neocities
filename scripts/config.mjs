@@ -77,6 +77,13 @@ function validateProfile(profile) {
 }
 
 function validateSite(site) {
+  for (const key of ['baseUrl', 'localBaseUrl']) {
+    try {
+      const url = new URL(site.community[key]);
+      const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+      if ((url.protocol !== 'https:' && !(local && url.protocol === 'http:')) || url.username || url.password || url.search || url.hash || url.pathname !== '/') throw new Error('Invalid community API origin');
+    } catch { fail(`site.community.${key}`, 'usa un origen HTTPS o HTTP local sin ruta ni credenciales'); }
+  }
   if (!/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(site.lang)) fail('site.lang', 'idioma no válido');
   if (site.exitUrl && !validLink(site.exitUrl)) fail('site.exitUrl', 'usa una URL http, https o mailto válida');
   const ids = site.sections.map(section => section.id);

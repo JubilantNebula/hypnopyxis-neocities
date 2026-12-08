@@ -98,5 +98,41 @@
       "kicker": "Procedencia",
       "visible": true
     }
-  ]
+  ],
+  "community": {
+    "enabled": true,
+    "baseUrl": "https://hypnopyxis.pythonanywhere.com",
+    "localBaseUrl": "http://localhost:8000",
+    "kicker": "Voces del archivo",
+    "title": "Comentarios",
+    "description": "Palabras de quienes han compartido una historia conmigo.",
+    "rolesLabel": "Roles registrados",
+    "peopleLabel": "Personas",
+    "completedLabel": "Terminados",
+    "ongoingLabel": "En proceso",
+    "portalLabel": "Mi espacio",
+    "moreLabel": "Leer más comentarios",
+    "retryLabel": "Volver a intentar",
+    "idleText": "Cada historia deja algo que contar.",
+    "loadingText": "Abriendo el archivo…",
+    "emptyText": "Todavía no hay palabras compartidas. Cada persona elige si quiere dejar su huella.",
+    "errorText": "Esta parte del archivo no pudo abrirse por ahora. Puedes volver a intentarlo en un momento.",
+    "privacyNote": "Solo se muestran mensajes autorizados. Los nombres y las fotos respetan cómo cada persona ha elegido aparecer.",
+    "completedRoleLabel": "rol terminado",
+    "completedRolesLabel": "roles terminados",
+    "completedInteractionLabel": "interacción terminada",
+    "completedInteractionsLabel": "interacciones terminadas",
+    "trustedLabel": "De confianza",
+    "trustedDescription": "Ha compartido un rol con JubilantNebula.",
+    "activityNote": "Los contadores junto a cada nombre corresponden a roles e interacciones terminados.",
+    "metricsKicker": "Encuentros y afinidades",
+    "metricsTitle": "Historias en cifras",
+    "metricsIdleText": "Las historias también dejan sus números.",
+    "commentsLinkLabel": "Leer los comentarios",
+    "staticText": "Las cifras y las voces del archivo no están disponibles en esta vista. Puedes seguir leyendo el perfil o abrir tu espacio.",
+    "anonymousLabel": "Anónima",
+    "emptyPageText": "En esta página todavía no hay palabras compartidas. Puedes seguir explorando los comentarios.",
+    "metricsNavLabel": "Cifras",
+    "commentsNavLabel": "Comentarios"
+  }
 }

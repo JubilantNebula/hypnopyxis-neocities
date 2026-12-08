@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/boot.js"></script>
   <script type="module" src="assets/js/app.js"></script>
+  <link rel="stylesheet" href="assets/css/community.css">
+  <script type="module" src="assets/js/community.js"></script>
 </head>
 <body data-state="default" data-motion="off"{% if not app.theme.decoration.spirals %} class="no-spirals"{% endif %}>
   <a class="skip-link" href="#profile">{{ app.site.ui.skipContent }}</a>
@@ -22,7 +24,7 @@
       <span class="state-badge" id="state-label">{{ app.site.ui.stateDefault }}</span>
       {% if app.effects.soundAvailable %}<button class="button secondary intro-sound" id="intro-sound" type="button" aria-describedby="intro-note" data-blocked-message="{{ app.site.ui.soundBlocked }}" hidden>{{ app.site.ui.resumeSound }}</button>{% endif %}
       {% if app.site.sections.length %}
-      <nav class="section-nav{% if app.site.sections.length > 6 %} section-nav-wrapped{% endif %}" id="section-nav" aria-label="{{ app.site.ui.navigation }}" style="--nav-items:{{ app.site.sections.length }}">
+      <nav class="section-nav{% if app.site.sections.length > 6 %} section-nav-wrapped{% endif %}{% if app.site.sections.length > 8 %} section-nav-expanded{% endif %}" id="section-nav" aria-label="{{ app.site.ui.navigation }}" style="--nav-items:{{ app.site.sections.length }}">
         {% for section in app.site.sections %}
         <a href="#{{ section.id }}" data-section="{{ section.id }}" aria-label="{{ section.label }}"{% if loop.first %} aria-current="location"{% endif %}>
           {% include 'navigation-icon.njk' %}
@@ -88,7 +90,7 @@
             <div class="tiny-divider" aria-hidden="true"></div>
             <h2>{{ app.site.welcome }}</h2><p>{{ app.site.intro }}</p>
           </div>
-          <div class="profile-content">{% for section in app.site.sections %}{% include 'section.njk' %}{% endfor %}</div>
+          {% include 'community-layout.njk' %}
           <fieldset class="preferences js-only">
             <legend>{{ app.site.ui.preferences }}</legend>
             <label><input type="checkbox" id="profile-motion" aria-describedby="profile-motion-status"> {{ app.site.ui.motion }}</label>

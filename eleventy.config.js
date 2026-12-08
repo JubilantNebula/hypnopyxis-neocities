@@ -1,6 +1,7 @@
 import { cp, mkdir, realpath, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { assetManifest, jsonForHtml, loadConfig, themeCss } from './scripts/config.mjs';
+import { visibleSections } from './src/assets/js/community-sections.js';
 
 async function copyLocalAsset(file, root, output) {
   const destination = path.join(output, file);
@@ -41,7 +42,7 @@ export default function configureEleventy(eleventyConfig) {
         links: config.profile.links.filter(link => link.label.trim() && link.url.trim()),
         credits: config.profile.credits.filter(credit => credit.resource.trim() && credit.source.trim())
       },
-      site: { ...config.site, sections: config.site.sections.filter(section => section.visible) },
+      site: { ...config.site, sections: visibleSections(config.site) },
       media: manifest.assets,
       client: { effects: config.effects, assets: manifest.assets }
     };

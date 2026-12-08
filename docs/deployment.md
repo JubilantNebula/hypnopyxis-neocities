@@ -87,6 +87,43 @@ R2's account endpoint and bucket name are operational settings, not credentials.
 
 Public tests use synthetic data and mocked R2/Neocities responses, including a real isolated Eleventy build. They do not access your cloud accounts. The manual dry run is the check of your real credentials, object names and configuration.
 
+## Optional Django archive and ongoing updates
+
+The static profile and the Django archive have separate releases. This repository's workflow deploys only Neocities. Django installation and updates remain manual in the sibling `HypnoPyxis-PythonAnywhere` project; follow its `docs/pythonanywhere.md` for the full initial setup, WSGI and backup procedures. PythonAnywhere uses a Web application and WSGI rather than Django's development server; see the [hosting guide](https://help.pythonanywhere.com/pages/DeployExistingDjangoProject/).
+
+For the first integrated release:
+
+1. Deploy Django first. On PythonAnywhere, keep its own stable `DJANGO_SECRET_KEY` in the server `.env`, set `DJANGO_DEBUG=false`, the exact production host in `DJANGO_ALLOWED_HOSTS`, HTTPS archive URLs in `PUBLIC_BASE_URL` and `DJANGO_CSRF_TRUSTED_ORIGINS`, and `DJANGO_SECURE_SSL_REDIRECT=true`. Set `API_ALLOWED_ORIGINS=https://hypnopyxis.neocities.org` so the static site's browser requests can read the public API. These values belong to Django, not GitHub's Neocities environment.
+2. Apply migrations, collect static files and run `python manage.py check --deploy --fail-level WARNING` using the server virtualenv, then reload the Web application. Map `/static/` as documented by that project. Leave `/media/` unmapped: Django authorizes avatar access. A fresh database has no local users or demo data; importing existing records is a separate private backup operation.
+3. Verify the archive login at `/entrar/` and the JSON endpoint at `/api/v1/public/`. The public API requires no frontend token. Authorized avatars are served from the archive, so comments, counters and member avatars need no additional R2 objects or GitHub Secrets.
+4. Review the existing `HYPNO_SITE_JSON` Secret in the `neocities` environment. Its top-level `community` object controls this integration. Merge the following example into the existing JSON, preserving other settings and using the actual HTTPS archive origin without a path:
+
+   ```json
+   {
+     "community": {
+       "enabled": true,
+       "baseUrl": "https://archive.example.com",
+       "localBaseUrl": "http://localhost:8000"
+     }
+   }
+   ```
+
+   Only change `baseUrl` if the current configured production origin differs. Keep `localBaseUrl` for development. New labels and settings, including the metrics/comments navigation labels, inherit example defaults when absent from the Secret. Existing overrides remain in effect. Do not add derived metrics/comments entries to `site.sections`; the site inserts these categories automatically. Set `community.enabled=false` to omit the integration.
+5. Merge the reviewed static changes into `main`, run **Public build** manually with **dry_run** checked, then publish with it unchecked when ready. A dry run validates the build and R2 inputs; it does not test the live Django API or browser CORS. From Neocities, scroll to both archive sections and test metrics, comments, pagination, retry, anonymous profiles and the **Mi espacio** link at 1440, 768 and 375 px. If the host has a Content Security Policy, it must allow the archive origin in connections and images.
+
+For subsequent changes:
+
+| Change | Required action |
+| --- | --- |
+| Static templates, JavaScript, CSS or example configuration | Review and merge a PR; publish Neocities after checks pass |
+| Personal text, theme, effects or integration URL/copy | Update the corresponding existing JSON Secret and manually run the Neocities workflow; changing a Secret alone does not rebuild |
+| Character or profile images used by the static build | Update the configured R2 objects and asset JSON Secret if paths changed, then manually run the Neocities workflow |
+| Django code or dependencies | Back up server data, upload the sibling project's source bundle, activate its virtualenv, run `bash deploy/update.sh`, reload Web and check login/API |
+| Django production environment | Update the server `.env`, run the production checks and reload Web; an archive-origin change also requires updating `HYPNO_SITE_JSON` and rebuilding Neocities |
+| People, histories, consent, comments or member avatars | Manage them in Django; the widget fetches current API data when loaded, without a static rebuild |
+
+Do not replace the server database, `.env` or uploaded avatars with development files during an update. Keep database/media backups separately from the public source repository and the static site's R2 assets.
+
 ## Runtime behavior and recovery
 
 `npm run deploy:check` and `npm run deploy` read the environment names above, not `.env` automatically. The first downloads/builds without publishing; the second publishes. Both use a temporary workspace removed on success or failure and leave your local `_site/` intact. The deployment job does not use `build:public` for its personalized output.

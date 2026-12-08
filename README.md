@@ -46,3 +46,15 @@ After successful public checks, the workflow can build with JSON from GitHub Sec
 Start with the manual workflow's **dry_run** option. Automatic deployment after merges to protected `main` requires `NEOCITIES_DEPLOY_ENABLED=true`. See [deployment setup and testing](docs/deployment.md) for all Secret names, R2 paths and activation steps. `npm run deploy:check` validates the personalized pipeline without publishing; `npm run deploy` publishes with the same environment settings. Neither command changes your local configuration, private assets or `_site/`.
 
 Commit messages use English and Conventional Commits; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Optional Django archive
+
+The **Historias en cifras** and **Comentarios** sections read public aggregate metrics and consented messages from the separate HypnoPyxis Django project. Configure URLs, labels and visibility in `site.community`; existing local overrides remain supported. On localhost it uses `http://localhost:8000`, and on hosted domains it uses the configured HTTPS API. Run the Django development server alongside `npm run dev` to test locally. **Mi espacio** opens the Django login and profile editor, including avatar uploads. No credentials or private role details are sent to the static site. If the API is unavailable, the profile and login link remain usable.
+
+The static output still works on Neocities without a server runtime. See the sibling `HypnoPyxis-PythonAnywhere` project's README for invitation setup, tests and manual PythonAnywhere updates. This integration does not publish either site.
+
+Deploy Django first, then update `HYPNO_SITE_JSON` with the production `community.baseUrl` if needed and publish the static site. New community fields inherit example defaults; no additional GitHub Secrets or R2 objects are required for comments and metrics. See [archive deployment and ongoing updates](docs/deployment.md#optional-django-archive-and-ongoing-updates) for the two-host checklist.
+
+**Completed encounter counts and trust:** public cards show completed normal/hypnosis roles separately from completed interactions. The API ranks by roles, then interactions, with stable ties. A normal/hypnosis role with JubilantNebula earns the trust heart regardless of state; an interaction alone does not. Names and photos remain hidden for anonymous profiles. Labels are configurable in `site.community`.
+
+**Archive layout:** three metrics (people, ongoing and completed encounters) sit immediately below About; public comments appear immediately before Credits. Both categories are included in the single desktop/mobile navigation, with configurable short labels; the metrics have no extra jump link. Silent profiles are omitted from comments while API ranking and pagination are retained. A small accessible heart beside a name indicates trust. Both regions share the first API request, load when visible and provide in-tone retry messages if the archive is unavailable. Configure all copy in `site.community`; local overrides remain intact.
