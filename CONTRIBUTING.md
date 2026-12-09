@@ -55,3 +55,19 @@ Choose `feat` or `fix` for visual changes based on their effect: a new layout fe
 Before drafting a message, review both staged and unstaged changes. Before creating a commit, follow the privacy checks and applicable validation requirements in AGENTS.md. Never stage private assets, local overrides, secrets or generated output.
 
 This Markdown document defines the convention; no commit hook or automatic message validation is installed.
+
+## Release tags
+
+When the owner requests an upload/push or release, include release tagging in the work: inspect the latest three tags and all changes since the latest release, then provide the proposed tag and its description alongside the commit or PR information. Use annotated Git tags named `vMAJOR.MINOR.PATCH` with a short, sentence-case English description of the release, following the existing style:
+
+| Tag | Description |
+| --- | --- |
+| `v0.1.0` | Initial configurable profile |
+| `v0.2.0` | Private R2 deployment and configurable sound |
+| `v0.3.0` | Django archive integration with public metrics and comments |
+
+During `0.x` development, increment the minor version for a release with a notable feature or workflow change, and use a patch increment for fixes only. Base the choice and description on the complete release diff, including any additional work before publication.
+
+The next planned release is `v0.4.0`, with the description **Clearer comment counters, avatar trust badges and automatic Neocities deployment**. It covers the shorter role/interaction labels, the trust heart over the avatar and automatic deployment after successful checks on merged `main`. Reassess this proposal if the release scope changes or another tag is published first.
+
+Create and push the annotated tag on the final integrated `main` commit as part of the owner-authorized release. For an upload of a branch or PR, prepare the tag and description but defer tagging until the PR is merged. Run the required validation and privacy checks before committing or publishing. Do not tag an older commit while the intended changes are still uncommitted, move an existing tag, or interpret preparation of release documentation as authorization to commit, push or publish. A GitHub Release is a separate action and is not required by the existing tag convention.
