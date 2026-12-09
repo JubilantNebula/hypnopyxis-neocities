@@ -33,8 +33,7 @@ jobs:
     needs: build
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && vars.NEOCITIES_DEPLOY_ENABLED == 'true'))
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: neocities

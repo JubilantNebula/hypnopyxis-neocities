@@ -2,7 +2,7 @@
 
 Public PR checks use examples and original placeholders. The optional `Neocities` job runs after those checks on `main`, reconstructs configuration from Secrets, downloads authorized images from private R2 storage and builds in a new temporary directory. It never moves or overwrites the workstation's local files or `_site/`. No private GitHub artifacts or caches are created; the npm cache contains dependencies only.
 
-The repository's existing **Public build** workflow contains both jobs. Automatic publication is disabled until you explicitly enable it. Approval is enforced by GitHub branch rules, not by a review-event deployment: production changes publish after merge.
+The repository's existing **Public build** workflow contains both jobs. The owner has enabled automatic publication after successful checks on `main`, including each merged PR. Production changes publish after merge; PR checks do not receive deployment credentials.
 
 ## 1. Upload images to a private R2 bucket
 
@@ -32,7 +32,7 @@ Create an R2 API token with **Object Read only**, restricted to this bucket. Rec
 
 ## 2. Add GitHub Secrets
 
-Open the repository's **Settings → Environments → New environment**, name it exactly `neocities`, and restrict deployment branches to `main`. Add the following **environment secrets**:
+Open the repository's **Settings → Environments → New environment**, name it exactly `neocities`, and restrict deployment branches to `main`. For an existing environment, review its current settings. Leave **Required reviewers** and wait timers disabled so each successful merge deploys without a second approval. Environment protection rules are configured in GitHub settings, not in the workflow file. See [managing deployment environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments). Add the following **environment secrets**:
 
 | Secret name | Value |
 | --- | --- |
@@ -71,18 +71,17 @@ Open **Settings → Secrets and variables → Actions → Variables** and create
 | `R2_ENDPOINT` | S3 API endpoint copied from Cloudflare, without the bucket name |
 | `R2_BUCKET` | Exact bucket name |
 | `R2_PREFIX` | Optional folder prefix, such as `production`; omit for bucket-root objects |
-| `NEOCITIES_DEPLOY_ENABLED` | Start with `false`; use exactly `true` after the dry run and publication test |
 
 R2's account endpoint and bucket name are operational settings, not credentials. Keep the access keys in Secrets. No secrets are needed for public CI. Standard GitHub-hosted runners are free for public repositories; Cloudflare's free allowance has storage/request limits and excess usage can be billed. See [Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage) and [R2 pricing](https://developers.cloudflare.com/r2/pricing/).
 
 ## 4. Protect main and test before publishing
 
-1. Push the implementation through your normal authorized workflow; the manual trigger becomes available after the workflow exists on the default branch. Do not enable automatic publication yet.
-2. In **Settings → Rules → Rulesets**, protect `main`: require a PR, the successful **build** status check and approval before merge, dismiss stale approvals after changes, and disable bypass/direct pushes. GitHub does not allow authors to approve their own PRs, so an approval requirement needs another reviewer. See [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+1. Configure the Secrets, R2 settings and `neocities` environment before merging the workflow: successful pushes to `main` automatically publish. The manual trigger becomes available after the workflow exists on the default branch. To validate setup before the first production merge, temporarily disable the workflow in GitHub Actions, merge it, then re-enable it and run the dry run manually before merging further changes.
+2. In **Settings → Rules → Rulesets**, protect `main`: require a PR and the successful **build** status check, and disable bypass/direct pushes. For a sole maintainer, leave required PR approvals at zero: reviewing and merging the PR is the owner's publication decision. GitHub does not allow authors to approve their own PRs; require another review only if a second maintainer joins. See [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
 3. Open **Actions → Public build → Run workflow**, select `main`, leave **dry_run** checked and run it. The public job must pass; the Neocities job must report `Dry run passed`. It validates JSON, authenticates to R2, downloads configured resources and compiles/validates the actual personalized site. It does not contact Neocities or require its API key for this test. Logs contain counts and generic error messages, not configuration or images.
 4. For an end-to-end publication test, set `NEOCITIES_API_KEY` to a separate test site's API key, run again with **dry_run** unchecked, then inspect that test site. The key determines the destination; the script has no site-name override. If you use the production key, this step updates production.
 5. At 1440, 768 and 375 px, inspect the warning, introduction and profile. Confirm the correct text/images, absent sound controls, visible keyboard focus, working anchors and no covered controls. Test reduced motion, disabled animation, reload of an accepted session and static reading with JavaScript disabled. For a saved browser preference with sound enabled, confirm no audio requests occur.
-6. Restore the intended production API key and set `NEOCITIES_DEPLOY_ENABLED=true`. Merge a small approved PR; checks must pass before Neocities receives the changed files. An unmerged PR and a failed check must never publish.
+6. Restore the intended production API key. Merge a small reviewed PR; checks must pass before Neocities receives the changed files, with no separate deployment approval. An unmerged PR and a failed check must never publish.
 7. Rerun an unchanged successful publication: it should report `already up to date`. To test rollback, revert the code via a new PR and merge it; do not rerun an old commit. Restore the previous Secrets/R2 files separately if those inputs changed.
 
 Public tests use synthetic data and mocked R2/Neocities responses, including a real isolated Eleventy build. They do not access your cloud accounts. The manual dry run is the check of your real credentials, object names and configuration.

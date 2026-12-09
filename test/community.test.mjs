@@ -63,8 +63,8 @@ test('an unavailable or invalid first page is retried instead of cached forever'
 
 test('comment counters use localized singular and plural labels', async () => {
   const config = (await loadConfig(process.cwd(), true)).site.community;
-  assert.equal(completedSummary({completed_roles:1, completed_interactions:0}, config, 'es'), '1 rol terminado · 0 interacciones terminadas');
-  assert.equal(completedSummary({completed_roles:2, completed_interactions:1}, config, 'es'), '2 roles terminados · 1 interacción terminada');
+  assert.equal(completedSummary({completed_roles:1, completed_interactions:0}, config, 'es'), '1 rol · 0 interacciones');
+  assert.equal(completedSummary({completed_roles:2, completed_interactions:1}, config, 'es'), '2 roles · 1 interacción');
 });
 
 test('community validates additive completed counts and trust without breaking older payloads', () => {

@@ -27,6 +27,8 @@ function trustHeart(config) {
 export function createCommentCard(person, config, base) {
   const element = document.createElement('article');
   element.className = 'community-person';
+  const avatar = document.createElement('div');
+  avatar.className = 'community-avatar';
   const fallback = document.createElement('span');
   fallback.className = 'community-avatar-fallback';
   fallback.textContent = '◇';
@@ -40,12 +42,13 @@ export function createCommentCard(person, config, base) {
     img.referrerPolicy = 'no-referrer';
     img.addEventListener('error', () => img.replaceWith(fallback), { once:true });
     img.src = src;
-    element.append(img);
-  } else element.append(fallback);
+    avatar.append(img);
+  } else avatar.append(fallback);
+  if (person.trusted) avatar.append(trustHeart(config));
+  element.append(avatar);
   const content = document.createElement('div');
   const heading = document.createElement('h3');
   heading.textContent = person.anonymous ? config.anonymousLabel : person.name;
-  if (person.trusted) heading.append(trustHeart(config));
   content.append(heading);
   if (person.completed_roles !== undefined) {
     const stats = document.createElement('p');
